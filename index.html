@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26133f">
+  <title>Nicole Rizzo | Jornalismo corporativo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #241833;
+      --muted: #51465d;
+      --purple-950: #26133f;
+      --purple-900: #321b50;
+      --purple-800: #4a2a6b;
+      --purple-700: #5e3982;
+      --purple-100: #f0e9f7;
+      --purple-50: #faf8fc;
+      --white: #fff;
+      --border: #ded4e8;
+      --accent: #d7c1ed;
+      --shadow: 0 16px 40px rgb(38 19 63 / 8%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+    }
+
+    body {
+      margin: 0;
+      background: var(--purple-50);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--purple-800);
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+      color: var(--purple-950);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #a477ce;
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 10;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.65rem 1rem;
+      transform: translateY(-180%);
+      border-radius: 0.5rem;
+      background: var(--white);
+      color: var(--purple-950);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 86% 0%, rgb(135 94 171 / 40%), transparent 34rem),
+        var(--purple-950);
+      color: var(--white);
+    }
+
+    .header-inner,
+    main,
+    .footer-inner {
+      width: min(1120px, calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .header-inner {
+      padding-block: 1.25rem 5.5rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 5rem;
+    }
+
+    .brand {
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.5rem;
+    }
+
+    .site-nav a {
+      color: #f1e9f8;
+      font-size: 0.94rem;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .hero {
+      display: flex;
+      max-width: 950px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+    }
+
+    .profile-image {
+      display: block;
+      width: clamp(150px, 22vw, 220px);
+      aspect-ratio: 2 / 3;
+      flex: 0 0 auto;
+      border: 3px solid rgb(255 255 255 / 28%);
+      border-radius: 999px 999px 1.25rem 1.25rem;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.8rem;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 0.55rem;
+      font-size: clamp(2.8rem, 8vw, 5.3rem);
+      font-weight: 650;
+      letter-spacing: -0.055em;
+      line-height: 1.06;
+    }
+
+    .professional-title {
+      margin-bottom: 1.7rem;
+      color: #f0e7f8;
+      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+    }
+
+    main {
+      padding-block: 1.5rem 5rem;
+    }
+
+    .section {
+      padding-block: 4.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading {
+      margin-bottom: 1.7rem;
+    }
+
+    .section-kicker {
+      margin-bottom: 0.35rem;
+      color: var(--purple-700);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      color: var(--purple-950);
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+    }
+
+    .about-copy {
+      max-width: 790px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .work-card {
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      padding: 1.6rem;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .work-number {
+      margin-bottom: 0.8rem;
+      color: var(--purple-700);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+    }
+
+    h3 {
+      margin-bottom: 0.75rem;
+      color: var(--purple-950);
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+
+    .work-card p {
+      margin-bottom: 1.2rem;
+      color: var(--muted);
+    }
+
+    .work-image {
+      display: block;
+      width: 100%;
+      max-height: 15rem;
+      margin-bottom: 1.2rem;
+      border-radius: 0.65rem;
+      background: var(--purple-50);
+      object-fit: contain;
+    }
+
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 0.55rem 0;
+      font-weight: 700;
+    }
+
+    .work-link::after {
+      content: "↗";
+      font-size: 1.05em;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills-list li {
+      padding: 0.55rem 0.9rem;
+      border: 1px solid #d5c4e5;
+      border-radius: 999px;
+      background: var(--purple-100);
+      color: var(--purple-950);
+      font-size: 0.94rem;
+    }
+
+    .contact-section {
+      padding-bottom: 1rem;
+      border-bottom: 0;
+    }
+
+    .contact-intro {
+      max-width: 40rem;
+      margin: 0.8rem 0 1.5rem;
+      color: var(--muted);
+    }
+
+    .contact-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 0;
+    }
+
+    .contact-item {
+      min-width: 0;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      background: var(--white);
+    }
+
+    .contact-item dt {
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .contact-item dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-weight: 650;
+    }
+
+    .contact-item a {
+      text-decoration-thickness: 1px;
+    }
+
+    .site-footer {
+      padding-block: 1.5rem;
+      background: var(--purple-950);
+      color: #e5d9ef;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner p {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 700px) {
+      .header-inner,
+      main,
+      .footer-inner {
+        width: min(100% - 2rem, 560px);
+      }
+
+      .header-inner {
+        padding-bottom: 4rem;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+        padding-bottom: 3.5rem;
+      }
+
+      .hero {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1.75rem;
+      }
+
+      .profile-image {
+        width: clamp(150px, 40vw, 200px);
+      }
+
+      .site-nav {
+        gap: 0.4rem 1.1rem;
+      }
+
+      .section {
+        padding-block: 3.5rem;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="topbar">
+        <a class="brand" href="#inicio">Nicole Rizzo</a>
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="#sobre">Sobre</a>
+          <a href="#trabalhos">Trabalhos</a>
+          <a href="#dados-ia">Dados e IA</a>
+          <a href="#habilidades">Habilidades</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+
+      <div class="hero" id="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow">Portfólio</p>
+          <h1>Nicole Rizzo</h1>
+          <p class="professional-title">Estudante de Jornalismo na ESPM | Jornalismo corporativo</p>
+        </div>
+        <img class="profile-image" src="imagens/foto principal nicole rizzo.png" alt="Nicole Rizzo" width="491" height="732" fetchpriority="high">
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="section-heading">
+        <p class="section-kicker">Apresentação</p>
+        <h2 id="sobre-titulo">Sobre</h2>
+      </div>
+      <p class="about-copy">Eu me chamo Nicole Rizzo e sempre fui apaixonada pelo mundo da comunicação. Quanto mais pesquisava e entendia sobre essa área, mais me identificava com o jornalismo. Analisar os detalhes e entender o que há de errado para que eu possa ajudar a mudar, além de dar voz àqueles que não são notados pela sociedade: essa é a minha paixão. Assim, iniciei minha trajetória no jornalismo, com o propósito de tornar a informação mais acessível e o jornalismo ainda mais humano, com diferentes perspectivas sobre a vida. Logo no meu primeiro semestre, entrei no CEJor (Centro Experimental de Jornalismo), no qual tive a oportunidade de realizar diferentes oficinas durante meu primeiro ano. Entre elas: Linkados na Área, Oficina de Língua Portuguesa, Portal de Jornalismo, Jornalismo Investigativo, Radiojornalismo e Cobertura da COP30. No meu segundo ano de faculdade, tive a oportunidade de entrar na equipe de consultoria da ESPM Social para fazer um plano de comunicação para a ONG Casa de Apoio ao Cidadão. Logo após, entrei na equipe de projetos, onde pude estar ainda mais perto da causa social.</p>
+    </section>
+
+    <section class="section" id="trabalhos" aria-labelledby="trabalhos-titulo">
+      <div class="section-heading">
+        <p class="section-kicker">Seleção de projetos</p>
+        <h2 id="trabalhos-titulo">Trabalhos</h2>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card">
+          <span class="work-number">01</span>
+          <img class="work-image" src="imagens/trabalho 1 universidade no ar a vóz é delas.png" alt="Captura da página da matéria Universidade no Ar: A Voz é Delas" width="717" height="695" loading="lazy" decoding="async">
+          <h3>Universidade no Ar: A voz é delas</h3>
+          <p>Durante minha participação no Centro Experimental de Jornalismo, na oficina de rádio, tive a oportunidade de produzir uma matéria para a CBN. Historicamente, o esporte tem sido um ramo dominado por homens. Desde fãs, atletas, gestores, até jornalistas nas transmissões, eles comandavam tudo que envolvia o assunto. Entretanto, nos últimos anos as mulheres levantaram suas vozes e mostraram que sabem tanto quanto, mas agora, querem reivindicar espaço que sempre foi delas.</p>
+          <a class="work-link" href="https://www.youtube.com/watch?v=oFQJm0ZIrxo&amp;t=5747s" target="_blank" rel="noopener noreferrer">Ouvir a matéria</a>
+        </article>
+
+        <article class="work-card">
+          <span class="work-number">02</span>
+          <img class="work-image" src="imagens/trabalho 2 desinformação ambiental.png" alt="Captura da reportagem sobre desinformação ambiental no Brasil" width="377" height="702" loading="lazy" decoding="async">
+          <h3>A desinformação ambiental se intensificou nos últimos anos no Brasil</h3>
+          <p>Produção da minha primeira reportagem investigativa sobre a intensificação da desinformação ambiental no Brasil, com foco em apuração, análise de dados e checagem de informações.</p>
+          <a class="work-link" href="https://jornalismosp.espm.edu.br/como-a-desinformacao-ambiental-se-intensificou-nos-ultimos-anos-no-brasil/" target="_blank" rel="noopener noreferrer">Ler a reportagem</a>
+        </article>
+
+        <article class="work-card">
+          <span class="work-number">03</span>
+          <img class="work-image" src="imagens/trabalho 3 consultoria de marketim espm social.png" alt="Equipe da ESPM Social reunida durante apresentação de projeto" width="990" height="735" loading="lazy" decoding="async">
+          <h3>Consultoria de Marketing na ESPM Social</h3>
+          <p>Participação em consultoria para a ONG Casa de Apoio ao Cidadão (CACI), organização que atua no fortalecimento do terceiro setor por meio da educação e da profissionalização de outras ONGs. Ao longo do projeto, realizamos um diagnóstico estratégico da organização, analisando seu ambiente interno e o macroambiente, e estruturamos uma matriz SWOT para identificar desafios e oportunidades. A partir desse estudo, construímos um plano de comunicação, marketing e gestão com ações voltadas ao fortalecimento institucional da ONG.</p>
+          <a class="work-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7485682352728424448/" target="_blank" rel="noopener noreferrer">Ver publicação</a>
+        </article>
+
+        <article class="work-card">
+          <span class="work-number">04</span>
+          <img class="work-image" src="imagens/trabalho 4 Residência Profissional em Comunicação e Gestão de Crise.png" alt="Nicole Rizzo e colegas durante a residência profissional em Comunicação e Gestão de Crise" width="401" height="702" loading="lazy" decoding="async">
+          <h3>Residência Profissional em Comunicação e Gestão de Crise</h3>
+          <p>Durante a residência no grupo WPP, na JeffreyGroup, desenvolvi conhecimentos em gestão de crise, aprendendo sobre estratégias de comunicação, análise de cenários, tomada de decisões e construção de respostas diante de situações que podem impactar a reputação de uma organização.</p>
+        </article>
+
+        <article class="work-card">
+          <span class="work-number">05</span>
+          <img class="work-image" src="imagens/trabalho 5 - analise de dados á reportagem.png" alt="Captura da reportagem investigativa sobre mortes provocadas por PMs de folga em São Paulo" width="1185" height="917" loading="lazy" decoding="async">
+          <h3>Da Análise de Dados à Reportagem: Mortes por PMs de Folga</h3>
+          <p>Produção de reportagem investigativa sobre mortes provocadas por PMs de folga em São Paulo, com análise de dados do Anuário Brasileiro de Segurança Pública 2026, uso de IA para cruzamento de informações e checagem manual das bases originais.</p>
+        </article>
+
+        <article class="work-card">
+          <span class="work-number">06</span>
+          <img class="work-image" src="imagens/trbalho 6- Orçamento Público Federal 2026.png" alt="Infográfico sobre a distribuição do orçamento público federal de 2026" width="917" height="912" loading="lazy" decoding="async">
+          <h3>Jornalismo de Dados: Análise do Orçamento Público de 2026</h3>
+          <p>Produção de reportagem e infográfico sobre a distribuição do orçamento público federal de 2026, com pesquisa no Portal da Transparência, análise de dados e uso do NotebookLM para organizar e cruzar informações de fontes oficiais e jornalísticas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="dados-ia" aria-labelledby="dados-ia-titulo">
+      <div class="section-heading">
+        <p class="section-kicker">Apuração e tecnologia</p>
+        <h2 id="dados-ia-titulo">Como eu trabalho com dados e IA</h2>
+      </div>
+      <div class="about-copy">
+        <p>Neste semestre, aprendi muito mais sobre como apurar dados e como eles podem ser importantes em uma matéria. Os dados servem para contextualizar e deixar ainda mais visíveis temas complexos. Além disso, são essenciais para encontrar histórias ocultas e comprovar fatos.</p>
+        <p>A disciplina de Programação de IA para Jornalistas mudou minha forma de enxergar a inteligência artificial no jornalismo. A inteligência artificial pode ser usada como auxílio nas matérias, mas nunca para redigir um texto ou apurar informações. Esse é o diferencial do jornalista. Ainda assim, utilizei ferramentas de inteligência artificial como apoio à organização e análise de dados, ao cruzamento de informações e à criação de recursos visuais, conferindo as informações nas fontes originais.</p>
+        <p>Durante as atividades da disciplina, utilizei ferramentas como NotebookLM, Google Colab e VS Code para organizar e cruzar dados, escrever códigos e criar recursos visuais. Nos trabalhos sobre o orçamento público federal de 2026 e as mortes provocadas por policiais militares de folga em São Paulo, trabalhei com bases de dados e fontes oficiais para compreender os números e transformá-los em informações jornalísticas.</p>
+        <p>Um dos principais aprendizados foi perceber que encontrar um dado não significa necessariamente que ele está correto. É preciso voltar à fonte original, comparar informações e conferir os resultados antes de utilizá-los. Nesse contexto, a IA pode ajudar, mas a participação do jornalista é indispensável durante todo o processo.</p>
+      </div>
+    </section>
+
+    <section class="section" id="habilidades" aria-labelledby="habilidades-titulo">
+      <div class="section-heading">
+        <p class="section-kicker">Competências</p>
+        <h2 id="habilidades-titulo">Habilidades</h2>
+      </div>
+      <ul class="skills-list">
+        <li>Ferramentas: Canva, Adobe Premiere, Adobe Photoshop, Adobe InDesign, Audacity e Wavosaur</li>
+        <li>Consultoria de Marketing</li>
+        <li>Produção Audiovisual</li>
+        <li>Apuração de dados em matérias investigativas</li>
+        <li>Produção radiofônica</li>
+        <li>Organização e planejamento</li>
+        <li>Escuta ativa</li>
+        <li>Apuração e checagem de informações</li>
+      </ul>
+    </section>
+
+    <section class="section contact-section" id="contato" aria-labelledby="contato-titulo">
+      <div class="section-heading">
+        <p class="section-kicker">Vamos conversar</p>
+        <h2 id="contato-titulo">Contato</h2>
+      </div>
+      <p class="contact-intro">Contato profissional</p>
+      <dl class="contact-list">
+        <div class="contact-item">
+          <dt>E-mail</dt>
+          <dd><a href="mailto:nicolefrancarizzo@gmail.com">nicolefrancarizzo@gmail.com</a></dd>
+        </div>
+        <div class="contact-item">
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/nicole-fran%C3%A7a-rizzo-35764a2a3/" target="_blank" rel="noopener noreferrer">Nicole França Rizzo</a></dd>
+        </div>
+        <div class="contact-item">
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/nicolefrizzo" target="_blank" rel="noopener noreferrer">https://github.com/nicolefrizzo</a></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Nicole Rizzo | Estudante de Jornalismo na ESPM | Jornalismo corporativo</p>
+    </div>
+  </footer>
+</body>
+</html>

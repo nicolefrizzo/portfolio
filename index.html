@@ -125,7 +125,7 @@
 
     .hero {
       display: flex;
-      max-width: 950px;
+      max-width: 100%;
       align-items: center;
       justify-content: space-between;
       gap: 3rem;
@@ -137,12 +137,12 @@
 
     .profile-image {
       display: block;
-      width: clamp(150px, 22vw, 220px);
+      width: clamp(180px, 26vw, 280px);
       aspect-ratio: 2 / 3;
       flex: 0 0 auto;
       border: 3px solid rgb(255 255 255 / 28%);
-      border-radius: 999px 999px 1.25rem 1.25rem;
-      object-fit: cover;
+      border-radius: 1.25rem;
+      object-fit: contain;
       object-position: center;
     }
 
@@ -372,7 +372,7 @@
       }
 
       .profile-image {
-        width: clamp(150px, 40vw, 200px);
+        width: clamp(170px, 45vw, 220px);
       }
 
       .site-nav {

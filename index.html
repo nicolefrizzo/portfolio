@@ -124,25 +124,43 @@
     }
 
     .hero {
+      position: relative;
       display: flex;
       max-width: 100%;
+      min-height: clamp(26rem, 38vw, 32rem);
       align-items: center;
       justify-content: space-between;
-      gap: 3rem;
+      overflow: hidden;
     }
 
     .hero-copy {
-      max-width: 700px;
+      position: relative;
+      z-index: 2;
+      max-width: min(62%, 700px);
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(90deg, var(--purple-950) 0%, var(--purple-950) 43%, rgb(38 19 63 / 76%) 66%, rgb(38 19 63 / 20%) 100%);
+      content: "";
+      pointer-events: none;
     }
 
     .profile-image {
       display: block;
-      width: clamp(180px, 26vw, 280px);
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      right: 2%;
+      width: clamp(190px, 28vw, 320px);
       aspect-ratio: 2 / 3;
-      flex: 0 0 auto;
+      height: auto;
+      transform: translateY(-50%);
       border: 3px solid rgb(255 255 255 / 28%);
       border-radius: 1.25rem;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center;
     }
 
@@ -369,10 +387,23 @@
         align-items: flex-start;
         flex-direction: column;
         gap: 1.75rem;
+        min-height: 0;
+        overflow: visible;
+      }
+
+      .hero-copy {
+        max-width: 100%;
+      }
+
+      .hero::after {
+        display: none;
       }
 
       .profile-image {
+        position: static;
         width: clamp(170px, 45vw, 220px);
+        align-self: center;
+        transform: none;
       }
 
       .site-nav {
@@ -556,5 +587,6 @@
       <p>Nicole Rizzo | Estudante de Jornalismo na ESPM | Jornalismo corporativo</p>
     </div>
   </footer>
+
 </body>
 </html>

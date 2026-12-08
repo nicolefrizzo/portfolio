@@ -361,6 +361,17 @@
       font-size: 0.9rem;
     }
 
+    .motion-ready .motion-item {
+      opacity: 0;
+      transform: translateY(1.1rem);
+      transition: opacity 450ms ease, transform 450ms ease;
+    }
+
+    .motion-ready .motion-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .footer-inner p {
       margin-bottom: 0;
     }
@@ -588,5 +599,23 @@
     </div>
   </footer>
 
+  <script>
+    const animatedItems = document.querySelectorAll(".section, .work-card");
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("motion-ready");
+
+      const animationObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        });
+      }, { threshold: 0.12 });
+
+      animatedItems.forEach((item) => {
+        item.classList.add("motion-item");
+        animationObserver.observe(item);
+      });
+    }
+  </script>
 </body>
 </html>
